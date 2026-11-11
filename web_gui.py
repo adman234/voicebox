@@ -330,7 +330,7 @@ def format_progress(progress: dict) -> str:
         return f"{stage}…"
 
     percent = progress.get("percent") or 0.0
-    text = f"{percent:.0f}% — chapter {min(finished + 1, total)} of {total}"
+    text = f"{percent:.0f}%, chapter {min(finished + 1, total)} of {total}"
     if progress.get("failed"):
         text += f" ({progress['failed']} failed)"
 
@@ -348,7 +348,7 @@ def format_automation_status() -> str:
     lines = []
 
     state = "🟢 **Enabled**" if snapshot["enabled"] else "⏸️ **Paused** (turn it on in the Settings tab)"
-    lines.append(f"{state} — watching `{snapshot['ingest_dir']}` · last scan {_format_age(snapshot['last_scan'])}")
+    lines.append(f"{state}, watching `{snapshot['ingest_dir']}` · last scan {_format_age(snapshot['last_scan'])}")
 
     current = snapshot["current"]
     if current:
@@ -386,7 +386,7 @@ def format_automation_status() -> str:
     if snapshot["blocked"]:
         lines.append("\n**⚠️ Files being ignored:**\n")
         for path, reason in snapshot["blocked"].items():
-            lines.append(f"- `{path}` — {reason}")
+            lines.append(f"- `{path}` - {reason}")
 
     if snapshot["last_error"]:
         lines.append(f"\n**⚠️ Last watcher error:** {snapshot['last_error']}")
@@ -459,7 +459,7 @@ def on_settings_save(*values):
     gr.Info("Settings saved. They apply to the next queued book.")
     stamp = datetime.now().strftime("%H:%M:%S")
     state = "enabled" if saved["automation_enabled"] else "paused"
-    return f"✅ Saved to `{SETTINGS_FILE}` at {stamp} — automation is **{state}**."
+    return f"✅ Saved to `{SETTINGS_FILE}` at {stamp}; automation is **{state}**."
 
 
 def on_settings_reload():
@@ -682,7 +682,7 @@ def build_automation_tab():
     status = gr.Markdown(value=format_automation_status(), elem_id="automation-status")
 
     failure_output = gr.Textbox(
-        label="Last Failed Job — Output",
+        label="Last Failed Job - Output",
         info="Everything the conversion printed, including the traceback. This is the real reason it failed.",
         value=format_failure_output(),
         lines=16,
@@ -703,7 +703,7 @@ def build_settings_tab():
     gr.Markdown(
         f"These are the options Voicebox uses when it converts files from the ingest folder by itself. "
         f"They also pre-fill the **Convert** tab when the page loads.\n\n"
-        f"Saved to `{SETTINGS_FILE}` — mount that directory to keep them across container updates."
+        f"Saved to `{SETTINGS_FILE}`. Mount that directory to keep them across container updates."
     )
 
     with gr.Accordion("🤖 Automation", open=True):
@@ -736,7 +736,7 @@ def build_settings_tab():
                 output_filename = gr.Textbox(label="Output Filename",
                                              value=DEFAULTS["output_filename"],
                                              placeholder="Leave blank to use each book's own filename",
-                                             info="Leave blank for automation — a fixed name makes every book overwrite the last",
+                                             info="Leave blank for automation; a fixed name makes every book overwrite the last",
                                              interactive=True)
             with gr.Column(min_width=160):
                 title_suffix = gr.Textbox(label="Output Title Suffix",

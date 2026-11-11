@@ -256,7 +256,7 @@ def main():
 
     cover, cover_href = book.cover_bytes()
     title, author = book.title, book.author
-    print(f"{title} — {author or UNKNOWN_AUTHOR}: {len(chapters)} narrated chapters"
+    print(f"{title} - {author or UNKNOWN_AUTHOR}: {len(chapters)} narrated chapters"
           f"{', cover found' if cover else ''}")
 
     dest = args.output_dir / sanitize(author, UNKNOWN_AUTHOR) / sanitize(title)
